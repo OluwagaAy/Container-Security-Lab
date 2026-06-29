@@ -1,0 +1,31 @@
+# THIS IS INTENTIONALLY VULNERABLE - FOR TRAINING PURPOSES ONLY
+# Students should identify the security issues in this Dockerfile
+
+FROM ubuntu:latest
+
+ENV DATABASE_PASSWORD=supersecret123
+ENV API_KEY=sk-live-abc123xyz
+
+USER root
+
+RUN apt-get install -y nginx python3
+
+ADD https://example.com/app.tar.gz /app/
+COPY .env /app/
+COPY private-key.pem /app/
+
+RUN chmod 777 /app
+
+EXPOSE 22 80 3306
+
+CMD ["nginx", "-g", "daemon off;"]
+
+# SECURITY ISSUES TO FIND:
+# 1. Uses :latest tag (DKR-001)
+# 2. Runs as root (DKR-002)
+# 3. Hardcoded secrets (DKR-003)
+# 4. No HEALTHCHECK (DKR-004)
+# 5. Uses ADD instead of COPY (DKR-005)
+# 6. No .dockerignore (DKR-006)
+# 7. Copies sensitive files (DKR-007)
+# 8. No apt-get update (DKR-008)
